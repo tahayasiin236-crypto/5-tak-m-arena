@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#06111b"><title>5 TAKIM ARENA</title>
+<style>
+:root{--gold:#f5c85d;--ink:#06111b;--panel:#0b1d2a;--muted:#a9bac7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#173448 0,#06111b 55%);color:#fff;font-family:system-ui,Arial,sans-serif}
+.app{width:min(100%,560px);margin:auto;padding:10px 12px 18px;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #294555;padding:5px 0 10px}
+h1{font-size:19px;line-height:1.05;margin:0;letter-spacing:1px;font-weight:950}.sub{font-size:9px;color:#9db4c4;letter-spacing:2px;margin-top:5px}
+.live{font-size:9px;font-weight:900;letter-spacing:1px;color:#ff7777;border:1px solid #a63b47;border-radius:20px;padding:6px 9px;white-space:nowrap}
+.leader{margin:10px 0;padding:10px 12px;border:1px solid #816a35;border-radius:13px;background:linear-gradient(100deg,#3c2d13,#172533 70%);display:flex;align-items:center;gap:10px;min-height:68px}
+.crown{font-size:30px}.leader small{display:block;color:#f1d58d;font-size:9px;letter-spacing:2px;font-weight:900}.leader strong{font-size:20px;line-height:1.2}.leader .note{font-size:10px;color:#d8c99f;margin-top:2px}
+.pitch{height:310px;position:relative;overflow:hidden;border:2px solid #477d64;border-radius:15px;background:repeating-linear-gradient(0deg,#125338 0px,#125338 37px,#155d3f 37px,#155d3f 74px);box-shadow:inset 0 0 40px #001b10}
+.pitch:before{content:"";position:absolute;inset:9px;border:1px solid #c4e5c7a8;border-radius:8px}
+.midline{position:absolute;left:50%;top:10px;bottom:10px;border-left:1px solid #c4e5c7a8}.circle{position:absolute;width:110px;height:110px;border:1px solid #c4e5c7a8;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.boxarea{position:absolute;top:30%;height:40%;width:17%;border:1px solid #c4e5c7a8}.boxarea.left{left:9px}.boxarea.right{right:9px}
+.token{position:absolute;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;font-size:13px;font-weight:1000;letter-spacing:-.5px;border:2px solid #fff;box-shadow:0 4px 14px #001a;animation:float 3.5s ease-in-out infinite;transition:width .3s,height .3s,box-shadow .3s}
+.token.lead{width:64px;height:64px;font-size:16px;box-shadow:0 0 0 5px #f5c85d66,0 0 22px #ffe18a}
+.bjk{background:#151515}.fb{background:#e2b52d;color:#101010}.ts{background:#8b1d38}.gs{background:#b61d28}.amed{background:#176a4b}
+.t1{left:13%;top:15%}.t2{right:14%;top:18%;animation-delay:.4s}.t3{left:37%;top:60%;animation-delay:.8s}.t4{right:34%;top:58%;animation-delay:1.2s}.t5{left:50%;top:34%;transform:translateX(-50%);animation-delay:1.6s}
+@keyframes float{0%,100%{margin-top:0}50%{margin-top:12px}}
+.event{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:90%;text-align:center;padding:7px 9px;background:#04120dcc;border:1px solid #7eaa85;border-radius:20px;font-size:11px;font-weight:800;color:#f7e6ad}
+.newlead{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);opacity:0;background:#07131fee;border:1px solid var(--gold);border-radius:12px;padding:12px 16px;text-align:center;white-space:nowrap;pointer-events:none}
+.newlead.show{animation:flash 2.2s ease forwards}@keyframes flash{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}15%,75%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.05)}}
+.scores{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:9px 0}
+.score{background:#0d2130;border:1px solid #294555;border-radius:9px;text-align:center;padding:7px 2px}.score b{display:block;font-size:10px}.score strong{font-size:20px;color:#fff}.score small{display:block;font-size:8px;color:#9fb3c1}
+.gifts{background:#0b1d2a;border:1px solid #294555;border-radius:12px;padding:10px;margin-top:8px}
+.gifts h2{font-size:11px;letter-spacing:1.5px;margin:0 0 8px;color:#f2d58e}
+.giftgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.gift{border-radius:8px;background:#132d3b;padding:7px 2px;text-align:center;min-width:0}.gift b{display:block;font-size:9px}.gift span{font-size:8px;color:#b4c5d0}
+.status{font-size:9px;color:#a9bac7;margin-top:8px;text-align:center}.last{font-size:10px;color:#f2d58e;text-align:center;min-height:16px;margin-top:6px}
+.audio{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.audio button,.audio label{font-size:9px;background:#182d3b;color:white;border:1px solid #395365;border-radius:8px;padding:7px 9px}
+.audio input{display:none}.admin{margin-top:12px;text-align:center}.admin button{background:#263e4d;color:#dce8ee;border:1px solid #557184;border-radius:8px;padding:6px 10px;font-size:9px}
+@media(max-width:370px){.app{padding:8px}.pitch{height:280px}.token{width:42px;height:42px;font-size:11px}.token.lead{width:57px;height:57px}.leader strong{font-size:17px}.gift b{font-size:8px}}
+</style></head>
+<body><main class="app">
+<header><div><h1>5 TAKIM ARENA</h1><div class="sub">HEDİYE GELİR · PUAN DEĞİŞİR · LİDERİN MARŞI ÇALAR</div></div><div class="live">● LIVE ARENA</div></header>
+<section class="leader"><div class="crown">♛</div><div><small>ŞU ANIN LİDERİ</small><strong id="leader">Lider bekleniyor</strong><div class="note" id="leadnote">Hediyeler otomatik puanlanır</div></div></section>
+<section class="pitch" id="pitch">
+<div class="midline"></div><div class="circle"></div><div class="boxarea left"></div><div class="boxarea right"></div>
+<div class="token bjk t1" id="token-bjk">BJK</div><div class="token fb t2" id="token-fb">FB</div><div class="token ts t3" id="token-ts">TS</div><div class="token gs t4" id="token-gs">GS</div><div class="token amed t5" id="token-amed">AMED</div>
+<div class="newlead" id="newlead">⚡ SAHADA YENİ LİDER ⚡</div>
+<div class="event" id="event">Maçın temposu yükseliyor!</div>
+</section>
+<section class="scores" id="scores">
+<div class="score"><b>BJK</b><strong id="score-bjk">0</strong><small>JETON</small></div>
+<div class="score"><b>FB</b><strong id="score-fb">0</strong><small>JETON</small></div>
+<div class="score"><b>TS</b><strong id="score-ts">0</strong><small>JETON</small></div>
+<div class="score"><b>GS</b><strong id="score-gs">0</strong><small>JETON</small></div>
+<div class="score"><b>AMED</b><strong id="score-amed">0</strong><small>JETON</small></div>
+</section>
+<section class="gifts"><h2>🎁 TAKIMLARA ÖZEL 1 JETON HEDİYELERİ</h2><div class="giftgrid">
+<div class="gift"><b>BJK · GG</b><span>+1 puan</span></div><div class="gift"><b>FB · Gül</b><span>+1 puan</span></div><div class="gift"><b>TS · Dondurma Külahı</b><span>+1 puan</span></div><div class="gift"><b>GS · Parlıyorsun</b><span>+1 puan</span></div><div class="gift"><b>AMED · TikTok</b><span>+1 puan</span></div>
+</div><div class="last" id="lastgift">Hediye algılama bağlantısı bekleniyor…</div></section>
+<div class="status" id="status">Sunucuya bağlanıyor…</div>
+<div class="audio" id="audioControls">
+<label>🎵 BJK marşı <input type="file" accept="audio/*" data-team="bjk"></label>
+<label>🎵 FB marşı <input type="file" accept="audio/*" data-team="fb"></label>
+<label>🎵 TS marşı <input type="file" accept="audio/*" data-team="ts"></label>
+<label>🎵 GS marşı <input type="file" accept="audio/*" data-team="gs"></label>
+<label>🎵 AMED marşı <input type="file" accept="audio/*" data-team="amed"></label>
+<button id="enableAudio">Sesi etkinleştir</button>
+</div>
+<div class="admin"><button id="reset">Yarışmayı sıfırla</button></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const API_BASE=(new URLSearchParams(location.search).get("api")||"").replace(/\\/$/,"");
+let scores={bjk:0,fb:0,ts:0,gs:0,amed:0}, currentLeader=null, audioUnlocked=false, audios={}, objectUrls={};
+const events=["Kontra atak rüzgârı başladı!","Orta sahada büyük mücadele!","Tribünlerin heyecanı yükseliyor!","Savunma hattı baskı altında!","Hızlı hücum fırsatı doğdu!","Sahada tempo bir an olsun düşmüyor!"];
+let eventIndex=0;
+setInterval(()=>{$("event").textContent=events[eventIndex++%events.length]},35000);
+function render(data){
+ if(!data)return;
+ $("status").textContent=data.status||"Sunucu bağlantısı hazır.";
+ for(const t of data.teams||[]){scores[t.id]=t.score||0;$("score-"+t.id).textContent=(t.score||0).toLocaleString("tr-TR")}
+ const id=data.leaderId||null;
+ const team=(data.teams||[]).find(t=>t.id===id);
+ $("leader").textContent=team?team.name:"Beraberlik / Lider bekleniyor";
+ $("leadnote").textContent=team?`${team.short} şu anda zirvede`:"Liderlik için puanlar eşitlenmiş durumda";
+ for(const key of Object.keys(scores))$("token-"+key).classList.toggle("lead",key===id);
+ if(id!==currentLeader){
+   if(id){$("newlead").textContent=`⚡ SAHADA YENİ LİDER: ${team.short} ⚡`;$("newlead").classList.remove("show");void $("newlead").offsetWidth;$("newlead").classList.add("show")}
+   switchAnthem(id);
+   currentLeader=id;
+ }
+ if(data.lastGift)$("lastgift").textContent=data.lastGift.text;
+}
+function switchAnthem(id){
+ Object.values(audios).forEach(a=>{a.pause();a.currentTime=0});
+ if(audioUnlocked&&id&&audios[id])audios[id].play().catch(()=>{$("status").textContent+=" · Marş için ekrana dokunup sesi etkinleştirin."});
+}
+$("enableAudio").onclick=()=>{audioUnlocked=true;if(currentLeader)switchAnthem(currentLeader);$("enableAudio").textContent="Ses etkin";};
+document.querySelectorAll('input[type=file][data-team]').forEach(inp=>inp.addEventListener("change",()=>{
+ const file=inp.files?.[0];if(!file)return;const id=inp.dataset.team;
+ if(objectUrls[id])URL.revokeObjectURL(objectUrls[id]);
+ objectUrls[id]=URL.createObjectURL(file);audios[id]=new Audio(objectUrls[id]);audios[id].loop=true;
+ if(id===currentLeader&&audioUnlocked)switchAnthem(id);
+}));
+$("reset").onclick=async()=>{if(!confirm("Tüm takım puanları sıfırlansın mı?"))return;await fetch(`${API_BASE}/api/reset`,{method:"POST"});};
+function connect(){const es=new EventSource(`${API_BASE}/events`);es.onmessage=e=>{try{render(JSON.parse(e.data))}catch(_){}};es.onerror=()=>{$("status").textContent="Sunucu bağlantısı yenileniyor…"};}
+fetch(`${API_BASE}/api/state`).then(r=>r.json()).then(render).catch(()=>{});connect();
+</script></body></html>
