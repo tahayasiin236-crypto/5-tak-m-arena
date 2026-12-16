@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: 5-takim-arena
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: TIKTOK_USERNAME
+        sync: false

@@ -1,0 +1,16 @@
+{
+  "name": "5-takim-arena",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@tokioapp/connector": "^0.2.3",
+    "express": "^5.1.0"
+  }
+}
